@@ -996,4 +996,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initSectionAtmosphere();
 });
 
+/* Expose panel control globally so intro.js can open the player after gift box */
+window.openMusicPlayer = () => {
+  UI.openPanel();
+  AudioEngine.unlock();
+};
+
 window.AudioSystem = AudioEngine;

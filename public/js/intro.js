@@ -62,6 +62,11 @@ function openGift() {
     // Start petal rain
     setTimeout(() => startPetalRain(), 600);
 
+    // Auto-open music player right after lid flies open 🎵
+    setTimeout(() => {
+      if (window.openMusicPlayer) window.openMusicPlayer();
+    }, 900);
+
     // Fade to main site
     setTimeout(() => transitionToMain(), 3200);
   }, 700);
