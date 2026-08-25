@@ -14,41 +14,13 @@
 const playlist = [
   {
     id:        'song1',
-    title:     'Sampai Jadi Debu',
-    artist:    'Banda Neira',
-    file:      'music/song1.mp3',
-    cover:     'assets/music-cover/song1.jpeg',
+    title:     'Treat You Better',
+    artist:    'Shawn Mendes',
+    file:      'assets/TreatYouBetter.mp3',
+    cover:     '',
     startTime: 0,       // seconds — where playback begins
     endTime:   null,    // seconds — where it ends/loops (null = full track)
     loopStart: null,    // loop rewind point (null = startTime)
-    volume:    0.75,
-    loop:      true,
-    fadeIn:    2.5,
-    fadeOut:   2.0
-  },
-  {
-    id:        'song2',
-    title:     'Song Title 2',
-    artist:    'Artist Name',
-    file:      'music/song2.mp3',
-    cover:     'assets/music-cover/song2.jpg',
-    startTime: 0,
-    endTime:   null,
-    loopStart: null,
-    volume:    0.75,
-    loop:      true,
-    fadeIn:    2.5,
-    fadeOut:   2.0
-  },
-  {
-    id:        'song3',
-    title:     'Song Title 3',
-    artist:    'Artist Name',
-    file:      'music/song3.mp3',
-    cover:     'assets/music-cover/song3.jpg',
-    startTime: 0,
-    endTime:   null,
-    loopStart: null,
     volume:    0.75,
     loop:      true,
     fadeIn:    2.5,

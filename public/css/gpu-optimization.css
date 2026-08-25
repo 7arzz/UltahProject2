@@ -13,16 +13,7 @@
   -webkit-backface-visibility: hidden;
 }
 
-/* ── Contain painting to sections; prevent full-page repaints ── */
-/* Note: #main-site uses contain: style only (not layout)
-   because layout containment can clip z-index layering */
-#main-site {
-  contain: style;
-}
-#intro-scene {
-  contain: layout style;
-}
-section     { contain: layout; }
+/* contain rules (#main-site, #intro-scene, section) sudah ada di performance.css — tidak perlu duplikat di sini */
 
 /* ── Falling petals: CSS-only animation, no JS per-frame ── */
 #falling-petals,

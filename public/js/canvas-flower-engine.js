@@ -280,14 +280,12 @@ window.FlowerEngine = (() => {
   function drawPetalBitmap(p, texKey) {
     const t = TEX[texKey];
     if (!t) return;
-    const a = p.alpha * (0.75 + 0.25 * Math.sin(p.phase));
+    const a = p.alpha * (0.75 + 0.25 * Math.sin(p.phase)) * _globalAlpha;
+    if (a <= 0) return;
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(p.rot);
     ctx.globalAlpha = a;
-    // Tint: draw with composite to vary color per particle
-    // Simple approach: draw white texture then multiply — but for perf,
-    // we just draw the pre-colored texture and accept shared color within layer.
     ctx.drawImage(t.oc, -t.full/2, -t.full/2);
     ctx.restore();
   }
@@ -296,10 +294,12 @@ window.FlowerEngine = (() => {
   function drawL4Petal(p) {
     const t = TEX['sak_xl'];
     if (!t) return;
+    const a = p.alpha * _globalAlpha;
+    if (a <= 0) return;
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(p.rot);
-    ctx.globalAlpha = p.alpha;
+    ctx.globalAlpha = a;
     ctx.drawImage(t.oc, -t.full/2, -t.full/2);
     ctx.restore();
   }
@@ -308,7 +308,8 @@ window.FlowerEngine = (() => {
     const t = TEX['dust'];
     if (!t) return;
     const scale = p.sz / 1.5;
-    const a = p.alpha * (0.6 + 0.4 * Math.sin(p.phase));
+    const a = p.alpha * (0.6 + 0.4 * Math.sin(p.phase)) * _globalAlpha;
+    if (a <= 0) return;
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(p.rot);
@@ -333,6 +334,20 @@ window.FlowerEngine = (() => {
   let _rafId = null;
   let _running = false;
 
+  /* ── Cycle reset: every CYCLE_MS milliseconds, re-scatter all pools ── */
+  const CYCLE_MS = 3000;   // 3 seconds
+  let _cycleStart = 0;     // timestamp of last reset
+  let _fading = false;     // true while fade-out is in progress
+  let _globalAlpha = 1;    // master opacity for fade-out
+
+  function _resetCycle(now) {
+    // Re-spawn all particles from top (scatter=false → y starts at -20)
+    initPools();
+    _cycleStart  = now;
+    _fading      = false;
+    _globalAlpha = 1;
+  }
+
   function render(now) {
     if (!_running) return;
     _rafId = requestAnimationFrame(render);
@@ -343,6 +358,20 @@ window.FlowerEngine = (() => {
 
     if (document.hidden) return;
     tick++;
+
+    // ── Cycle reset logic ──
+    if (_cycleStart === 0) _cycleStart = now;
+    const elapsed = now - _cycleStart;
+    // Start fade-out 400ms before the reset
+    if (elapsed >= CYCLE_MS - 400 && !_fading) {
+      _fading = true;
+    }
+    if (_fading) {
+      _globalAlpha = Math.max(0, (CYCLE_MS - elapsed) / 400);
+    }
+    if (elapsed >= CYCLE_MS) {
+      _resetCycle(now);
+    }
 
     ctx.clearRect(0, 0, W * CFG.dpr, H * CFG.dpr);
 
@@ -395,7 +424,7 @@ window.FlowerEngine = (() => {
     fog.addColorStop(0, 'rgba(25,4,16,0)');
     fog.addColorStop(1, 'rgba(25,4,16,0.09)');
     ctx.fillStyle = fog;
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = _globalAlpha;  // respect master alpha
     ctx.fillRect(0, H * 0.72, W, H * 0.28);
 
     // Decay scroll velocity
@@ -432,7 +461,8 @@ window.FlowerEngine = (() => {
     canvas.id = 'floral-canvas';
     canvas.style.cssText = [
       'position:fixed','top:0','left:0',
-      'width:100%','height:100%',
+      `width:${W}px`, `height:${H}px`,
+      'max-width:100vw', 'max-height:100vh',
       'pointer-events:none',
       'z-index:2',
       'transform:translate3d(0,0,0)',
