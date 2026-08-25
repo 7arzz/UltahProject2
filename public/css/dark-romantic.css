@@ -1,0 +1,398 @@
+/* ================================================================
+   DARK ROMANTIC ATMOSPHERE — UNIFIED CINEMATIC BACKGROUND SYSTEM
+   Rich multi-layered background · Deep wine red · Burgundy · Crimson
+   Aurora nebula effect · All content layers always in front
+   ================================================================ */
+
+:root {
+  --dark-wine:    #0e0208;
+  --dark-crimson: #1a0510;
+  --dark-rose:    #2e0a1e;
+  --mid-rose:     #4a1230;
+  --glow-rose:    rgba(180,50,90,0.35);
+  --glow-pink:    rgba(255,100,150,0.2);
+  --text-light:   rgba(255,220,235,0.92);
+  --text-muted:   rgba(200,150,170,0.7);
+}
+
+/* ================================================================
+   Z-INDEX ARCHITECTURE (clean, no conflicts)
+   -10  : #global-bg-layer (fixed background)
+    0   : ambient scrolling overlays (#main-site::after)
+    1   : cinematic-vignette (edge darkening)
+    2   : particle-canvas, falling-petals (ambient fx)
+   10   : all sections & footer (content)
+   20   : section-inner, cards, grids (interactive content)
+   1000 : #intro-scene (intro overlay)
+   9999 : cursor-petal
+   ================================================================ */
+
+/* ================================================================
+   GLOBAL FIXED BACKGROUND SYSTEM
+   ================================================================ */
+
+html, body {
+  background: #0a0106 !important;
+  min-height: 100%;
+}
+
+/* ── The ONE true fixed background ── */
+#global-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  overflow: hidden;
+  /* Rich multi-stop gradient */
+  background:
+    linear-gradient(160deg,
+      #0a0106 0%,
+      #150410 10%,
+      #1f0714 22%,
+      #2a0c1e 35%,
+      #1a0510 48%,
+      #230a18 58%,
+      #180610 70%,
+      #2a0c1c 82%,
+      #120308 92%,
+      #0a0106 100%
+    );
+}
+
+/* ── Nebula cloud layer: radial glows that breathe ── */
+#global-bg-layer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    /* Top-left warm nebula */
+    radial-gradient(ellipse 60% 45% at 15% 15%, rgba(160,35,75,0.2) 0%, transparent 60%),
+    /* Top-right cooler nebula */
+    radial-gradient(ellipse 55% 40% at 82% 12%, rgba(120,20,60,0.16) 0%, transparent 55%),
+    /* Center soft pulse */
+    radial-gradient(ellipse 70% 50% at 50% 50%, rgba(100,18,55,0.1) 0%, transparent 65%),
+    /* Bottom-left warm glow */
+    radial-gradient(ellipse 50% 40% at 18% 82%, rgba(140,28,65,0.18) 0%, transparent 55%),
+    /* Bottom-right accent */
+    radial-gradient(ellipse 55% 40% at 85% 85%, rgba(110,20,50,0.17) 0%, transparent 55%),
+    /* Mid-left whisper */
+    radial-gradient(ellipse 40% 30% at 8% 55%, rgba(130,25,60,0.12) 0%, transparent 50%),
+    /* Mid-right whisper */
+    radial-gradient(ellipse 40% 30% at 92% 48%, rgba(100,18,45,0.1) 0%, transparent 50%);
+  pointer-events: none;
+  animation: bg-breathe 10s ease-in-out infinite alternate;
+}
+
+/* ── Top/bottom cinematic edge light ── */
+#global-bg-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    /* Top glow bar */
+    radial-gradient(ellipse 100% 40% at 50% -5%, rgba(200,55,100,0.1) 0%, transparent 60%),
+    /* Bottom glow bar */
+    radial-gradient(ellipse 100% 35% at 50% 105%, rgba(140,30,70,0.12) 0%, transparent 60%),
+    /* Aurora sweep left */
+    radial-gradient(ellipse 35% 80% at 5% 50%, rgba(80,15,45,0.15) 0%, transparent 70%),
+    /* Aurora sweep right */
+    radial-gradient(ellipse 35% 80% at 95% 50%, rgba(80,15,45,0.12) 0%, transparent 70%);
+  pointer-events: none;
+  animation: bg-aurora 16s ease-in-out infinite alternate;
+}
+
+@keyframes bg-breathe {
+  0%   { opacity: 0.65; }
+  50%  { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+
+@keyframes bg-aurora {
+  0%   { opacity: 0.7; transform: scale(1); }
+  50%  { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 0.75; transform: scale(0.98); }
+}
+
+/* ================================================================
+   MAIN SITE — transparent, above background
+   ================================================================ */
+#main-site {
+  background: transparent !important;
+  position: relative;
+  z-index: 5;
+}
+
+/* Remove old pseudo-element background attempts */
+#main-site::before {
+  display: none !important;
+}
+
+/* Soft scrolling ambient radials — add depth as you scroll */
+#main-site::after {
+  display: block !important;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse 80% 20% at 50% 12%, rgba(160,35,75,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 18% at 22% 38%, rgba(120,22,58,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse 55% 18% at 78% 55%, rgba(130,25,62,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse 65% 18% at 50% 72%, rgba(140,30,68,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 15% at 35% 90%, rgba(110,20,52,0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ================================================================
+   ALL SECTIONS — fully transparent, live above everything
+   ================================================================ */
+section,
+#hero,
+#message,
+#reasons,
+#garden,
+#memories,
+#finale {
+  background: transparent !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Finale fade-in gradient to blend the swirl */
+#finale::before {
+  content: '';
+  position: absolute;
+  top: -150px;
+  left: 0;
+  width: 100%;
+  height: 250px;
+  background: linear-gradient(to bottom, transparent, rgba(6,1,8,0.6) 40%, rgba(14,2,8,0.85) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Garden ambient tint — subtle, blends with global bg */
+.garden-bg {
+  background: linear-gradient(180deg,
+    transparent,
+    rgba(60,10,30,0.2) 30%,
+    rgba(70,15,40,0.15) 70%,
+    transparent
+  ) !important;
+  z-index: 0;
+}
+
+/* Footer matches the dark theme and sits above everything */
+footer {
+  background: rgba(6,1,8,0.96) !important;
+  border-top: 1px solid rgba(180,50,90,0.12);
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* ================================================================
+   CINEMATIC VIGNETTE — edge darkening, behind content
+   ================================================================ */
+.cinematic-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1 !important;
+  background: radial-gradient(
+    ellipse 110% 110% at 50% 50%,
+    transparent 40%,
+    rgba(4,1,4,0.55) 100%
+  );
+}
+
+/* ================================================================
+   AMBIENT FX — particles, petals — behind content, above bg
+   ================================================================ */
+#particle-canvas {
+  z-index: 2 !important;
+}
+
+#falling-petals {
+  z-index: 2 !important;
+}
+
+#floating-orbs {
+  z-index: 2 !important;
+}
+
+/* ================================================================
+   TEXT COLOR OVERRIDES FOR DARK BACKGROUND
+   ================================================================ */
+.hero-eyebrow       { color: rgba(255,160,190,0.85) !important; }
+.hero-title .line1  { color: rgba(255,235,240,0.95) !important; }
+.hero-title .line2  { color: rgba(255,160,190,0.9) !important; }
+.hero-sub           { color: rgba(200,150,170,0.8) !important; }
+.section-eyebrow    { color: rgba(255,140,180,0.9) !important; }
+.section-title      { color: rgba(255,225,235,0.95) !important; }
+.section-title em   { color: rgba(255,150,185,0.9) !important; }
+.scroll-btn         { color: rgba(180,120,150,0.7) !important; }
+
+.msg-title  { color: rgba(255,235,240,0.95) !important; }
+.msg-body   { color: rgba(200,160,175,0.85) !important; }
+
+.reason-card h3  { color: rgba(255,225,235,0.95) !important; }
+.reason-card p   { color: rgba(190,145,165,0.8) !important; }
+
+.section-title.garden-title { color: rgba(255,225,235,0.95) !important; }
+.garden-note                { color: rgba(180,130,155,0.7) !important; }
+
+.gallery-caption  { color: rgba(220,170,190,0.9) !important; background: rgba(0,0,0,0.25) !important; }
+.gallery-note     { color: rgba(180,130,155,0.65) !important; }
+
+/* ================================================================
+   GLASS MORPHISM — dark-adapted, richer glow
+   ================================================================ */
+.glass {
+  background: rgba(255,255,255,0.04) !important;
+  border-color: rgba(255,140,180,0.12) !important;
+  box-shadow:
+    0 8px 40px rgba(0,0,0,0.55),
+    0 0 60px rgba(140,30,70,0.06),
+    inset 0 1px 0 rgba(255,200,220,0.08) !important;
+}
+
+.message-card {
+  background: rgba(255,255,255,0.05) !important;
+  border-color: rgba(255,180,200,0.14) !important;
+  box-shadow:
+    0 8px 60px rgba(0,0,0,0.55),
+    0 0 80px rgba(160,40,90,0.08),
+    inset 0 1px 0 rgba(255,200,220,0.1) !important;
+}
+
+.reason-card {
+  background: rgba(255,255,255,0.04) !important;
+  border-color: rgba(255,150,180,0.1) !important;
+  box-shadow:
+    0 4px 30px rgba(0,0,0,0.5),
+    0 0 40px rgba(150,30,70,0.05),
+    inset 0 1px 0 rgba(255,180,200,0.07) !important;
+}
+
+.reason-card:hover {
+  box-shadow:
+    0 16px 60px rgba(0,0,0,0.6),
+    0 0 70px rgba(180,50,90,0.12),
+    inset 0 1px 0 rgba(255,200,220,0.12) !important;
+}
+
+/* ================================================================
+   GALLERY PLACEHOLDER
+   ================================================================ */
+.gallery-placeholder {
+  background: linear-gradient(135deg, rgba(70,15,35,0.5), rgba(40,8,25,0.45)) !important;
+}
+
+/* ================================================================
+   GALLERY CARDS — elevated above background
+   ================================================================ */
+.gallery-card {
+  z-index: 20;
+  position: relative;
+}
+
+/* ================================================================
+   AMBIENT ORBS
+   ================================================================ */
+.orb {
+  position: absolute;
+  border-radius: 0;
+  background: none !important;
+}
+
+/* ================================================================
+   SCROLLBAR
+   ================================================================ */
+::-webkit-scrollbar-track { background: #0a0106 !important; }
+::-webkit-scrollbar-thumb { background: rgba(160,50,90,0.5) !important; }
+::-webkit-scrollbar-thumb:hover { background: rgba(180,60,100,0.65) !important; }
+
+/* ================================================================
+   SECTION BLEND SEPARATORS — ultra-soft divider lines
+   ================================================================ */
+section + section::before {
+  content: '';
+  display: block;
+  width: 200px;
+  height: 1px;
+  margin: 0 auto -60px;
+  background: linear-gradient(90deg, transparent, rgba(200,65,110,0.2), transparent);
+}
+
+/* ================================================================
+   CONTENT CONTAINERS — always above everything else
+   ================================================================ */
+.section-inner,
+.hero-content,
+.message-card,
+.reasons-grid,
+.flower-garden,
+.gallery-grid,
+.finale-inner {
+  position: relative;
+  z-index: 20;
+}
+
+/* ================================================================
+   SECTION AMBIENT WARMTH — subtle per-section bottom glow
+   ================================================================ */
+#message::after,
+#reasons::after,
+#garden::after,
+#memories::after,
+#finale::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 100% 35% at 50% 100%, rgba(80,15,40,0.1) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure particle-canvas and falling-petals always stay fixed */
+#particle-canvas,
+#floral-canvas,
+#falling-petals {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+}
+
+/* ================================================================
+   ANIMATED STARFIELD — Tiny twinkling dots in the background
+   ================================================================ */
+#starfield-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -9;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,200,220,0.7);
+  animation: star-twinkle ease-in-out infinite alternate;
+}
+
+.star--warm {
+  background: rgba(255,180,200,0.6);
+}
+
+.star--cool {
+  background: rgba(220,180,255,0.5);
+}
+
+@keyframes star-twinkle {
+  0%   { opacity: 0.15; transform: scale(0.8); }
+  100% { opacity: 0.85; transform: scale(1.2); }
+}
